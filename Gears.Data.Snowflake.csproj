@@ -6,7 +6,6 @@
     <Company>Ternary Technology, LLC</Company>
     <ApplicationIcon>gears.ico</ApplicationIcon>
     <PackageIcon>gears.png</PackageIcon>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -32,13 +31,9 @@
     <ProjectReference Include="..\..\Core\Gears.Data.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="gears-teal.ico" Pack="true" PackagePath="\" />
-    <None Include="gears-teal.png" Pack="true" PackagePath="\" />
-    <None Include="LICENSE" Pack="true" PackagePath="\" />
-    <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="Gears.Data.Snowflake.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Gears.Data.Snowflake.Tests" />
+    <None Update="gears.png;LICENSE;README.md;THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
