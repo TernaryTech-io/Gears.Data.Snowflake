@@ -1,6 +1,6 @@
 # Gears.Data.Snowflake
 
-Snowflake provider for Gears.Data, implemented through the third-party
+Snowflake provider for Gears.Framework, implemented through the third-party
 `EFCore.Snowflake` Entity Framework Core provider and the official `Snowflake.Data`
 connector.
 
@@ -14,7 +14,7 @@ public sealed class CustomerDb : SnowflakeDataSource<CustomerDb, ICustomerRecord
     public CustomerDb(
         DatabaseSettings settings,
         DbContextOptions options,
-        ILogger<CustomerDb> logger)
+        ILogger logger)
         : base(settings, options, logger)
     {
     }
@@ -55,7 +55,7 @@ or other EF Core configuration.
 
 ## Mapping and behavior
 
-- Gears.Data-owned `Key` values use `BINARY(12)` and the normal
+- Gears.Framework-owned `Key` values use `BINARY(12)` and the normal
   `KeyValueGenerator`.
 - `Version` is stored as JSON text through the shared converter.
 - `TimeStamp` uses `NUMBER(38,0)` as an application-incremented EF concurrency
@@ -69,7 +69,7 @@ or other EF Core configuration.
   names.
 - `DateTime` columns are `TIMESTAMP_NTZ` (EF's mapping): values are stored as given, with no
   time zone. Store UTC, as `Version` and `DateTime.UtcNow` defaults do.
-- Gears.Data.Query's `Snowflake` dialect writes `:p0` parameters (the connector binds `:name`
+- The query model's `Snowflake` dialect writes `:p0` parameters (the connector binds `:name`
   and `?`, not `@name`), `LIMIT … OFFSET` paging and `TO_BINARY('…', 'HEX')` keys in display text.
 - Primitive collections, owned types and relationships are modeled through the
   upstream EF provider and remain subject to its Snowflake type/DDL support.
@@ -114,14 +114,14 @@ not a Snowflake-supported provider. The transitive `Snowflake.Data` connector is
 Apache-2.0 licensed. Review `THIRD-PARTY-NOTICES.md` and complete the project's
 distribution/license review before publishing.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
 This library is one piece of
-[Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that
+[Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that
 provides common CRUD, provider, builder and query surfaces across databases and
 files.
 
 ## License
 
-The Gears.Data Snowflake adapter is licensed under the MPL-2.0 in `LICENSE`.
+The Gears.Framework Snowflake adapter is licensed under the MPL-2.0 in `LICENSE`.
 Dependencies retain their own licenses.
